@@ -1,5 +1,12 @@
 # @solidjs/signals
 
+## 2.0.6
+
+### Patch Changes
+
+- 2ce9c60: Exclude writes performed inside `reconcile()` from the `IMMUTABLE_UPDATE_IN_STORE` spread-copy census so merging external data with `reconcile(data, key)` does not false-positive on nested unkeyed objects.
+- 88fc9eb: fix(signals): a strict read that wakes a settled unowned async memo returns its committed value in dev instead of throwing `PENDING_ASYNC_UNTRACKED_READ` (#5307)
+
 ## 2.0.5
 
 ### Patch Changes

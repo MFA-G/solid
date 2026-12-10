@@ -1,5 +1,16 @@
 # solid-js
 
+## 2.0.6
+
+### Patch Changes
+
+- 011d6ee: Fail a streamed fragment whose content rejects after the shell with a falsy reason (`reject()`, `null`, `0`, `""`, `false`, `NaN`) the way an `Error` does: the `<Loading>` fallback stays until the client renders the enclosing `<Errored>` fallback, a bare `<Loading>{read()}</Loading>` child no longer leaves the response open, and hydration draws a server-drawn error fallback once.
+- 0e792f7: Fix dev hydration ending in a pending streamed boundary's cleanup (the boundary is removed before its fragment arrives): `clientOnly` stayed on its fallback, `onHydrationEnd` callbacks registered after it were lost, and a parked container trace backlog or a Fast Refresh swap deferred to hydration's end threw `REACTIVE_WRITE_IN_OWNED_SCOPE`.
+- be3ef37: Link the server-function documentation from the declarations for `GET`, `live`, and `broadcast` and from the bundled Solid guides.
+- Updated dependencies [2ce9c60]
+- Updated dependencies [88fc9eb]
+  - @solidjs/signals@2.0.6
+
 ## 2.0.5
 
 ### Patch Changes
